@@ -1,143 +1,135 @@
-# Practice Test - Git Log
-  - Take me to [Practice Test](https://kodekloud.com/topic/lab-git-log/)
-  
-Solutions to practice test - git log
+# Lab - GIT Log
 
-- We have initialised git repo in /home/sarah/story-blog. Check git log command output in that directory
-  
-  <details>
-  
-  ```
-  $ cd /home/sarah/story-blog
-  $ git log
-  ```
-  
-  </details>
+Access Hands-On Labs here [Hands-On-Labs](https://app.kodekloud.com/learn/course/git-for-beginners/module/99d7786d-6e68-4866-8a3b-e01fcfc804b5/lesson/761f6611-e603-492d-8553-57c78053a50d)
 
-- Run git add .;git commit -m "Added the lion and mouse story"
-  
-  <details>
-  
-  ```
-  $ git add .
-  $ git commit -m "Added the lion and mouse story"
-  ```
-  
-  </details>
-  
-- Check git log command output in that directory
+<details>
+<summary>1. Check the <code>git log</code> command output in <code>/home/sarah/story-blog</code>.</summary>
 
-  <details>
-  
-  ```
-  $ git log
-  ```
-  
-  </details>
-  
-- Which info is not displayed in git log?
+```bash
+cd /home/sarah/story-blog
+git log
+```
 
-  <details>
-  
-  ```
-  List of changed files
-  ```
+There are no commits yet, so git reports `fatal: your current branch 'master' does not have any commits yet`.
 
-- You can list the changed files as well using the --name-only option with the git log command
-  
-  <details>
-  
-  ```
-  $ git log --name-only
-  ```
-  
-  </details>
-  
-- Which branch has the changes been committed to?
-  
-  <details>
-  
-  ```
-  $ git log
-  ```
-  
-  </details>
-  
-- Who is the Author of the commit in git repo?
-  
-  <details>
-  
-  ```
-  $ git log
-  ```
-  
-  </details>
-  
-- Check git log where commit message is Added a new story
-  
-  <details>
-  
-  ```
-  $ git log --name-only
-  ```
-  
-  </details>
-  
-- What is the option for git log command to display the logs in compact way (one log per line)?
-  
-  <details>
-  
-  ```
-  $ git log --oneline
-  ```
-  
-  </details>
-  
-- Go to cd /home/sarah/learning-app-ecommerce and run git log
-  
-  <details>
-  
-  ```
-  $ cd /home/sarah/learning-app-ecommerce
-  $ git status
-  $ git log
-  ```
-  
-  </details>
-  
-- You may list the last few commits alone using the --max-count option like this git log -n 3 or git log --max-count 3
-  
-  <details>
-  
-  ```
-  $ git log -n 3
-  $ git log --max-count 3
-  ```
-  
-  </details>
-  
-- Go to cd /home/sarah/learning-app-ecommerce and run git log -n 1
-  
-  <details>
-  
-  ```
-  $ git log -n 1
-  $ git log --max-count 1
-  ```
-  
-  </details>
+</details>
 
+<details>
+<summary>2. Sarah has written a story <code>lion-and-mouse.txt</code>. Commit it to the local <code>git</code> repo.</summary>
 
-- Go to cd /home/sarah/learning-app-ecommerce and run git log --name-only and look for the commit that changed the file js/theme.js
+```bash
+git add lion-and-mouse.txt
+git commit -m "Added the lion and mouse story"
+```
 
-  <details>
-  
-  ```
-  $ cd /home/sarah/learning-app-ecommerce
-  $ git log --name-only
-  ```
-  
-  </details>
+</details>
 
+<details>
+<summary>3. Check the <code>git log</code> command output again.</summary>
 
-  
+```bash
+git log
+```
+
+You need this output for the next question.
+
+</details>
+
+<details>
+<summary>4. Which info is not displayed in <code>git log</code>?</summary>
+
+`List of changed files`
+
+</details>
+
+<details>
+<summary>5. List the changed files as well.</summary>
+
+```bash
+git log --name-only
+```
+
+</details>
+
+<details>
+<summary>6. Which branch has the changes been committed to?</summary>
+
+The first line of the `git log` output shows `(HEAD -> master)`, so the answer is `master`.
+
+</details>
+
+<details>
+<summary>7. Who is the <b>Author</b> of the commit in the git repo?</summary>
+
+The `Author` line of the `git log` output shows `sarah`.
+
+</details>
+
+<details>
+<summary>8. Another user has committed a new file to the repository now. Identify the user and the new file that was added.</summary>
+
+```bash
+git log --name-only
+```
+
+Find the commit with the message `Added a new story`. The answer is `Tom added frogs-and-ox.txt`.
+
+</details>
+
+<details>
+<summary>9. What is the option for the <code>git log</code> command to display the logs in a compact way (one log per line)?</summary>
+
+```bash
+git log --oneline
+```
+
+The answer is `--oneline`.
+
+</details>
+
+<details>
+<summary>10. Explore the repository at <code>/home/sarah/learning-app-ecommerce</code>.</summary>
+
+```bash
+cd /home/sarah/learning-app-ecommerce
+ls
+git status
+git log
+```
+
+If the log fills the screen, press `q` to leave it.
+
+</details>
+
+<details>
+<summary>11. List the last 3 commits alone.</summary>
+
+```bash
+git log -n 3
+```
+
+</details>
+
+<details>
+<summary>12. Identify who made the latest commit in the new repository.</summary>
+
+```bash
+git log -n 1
+```
+
+The answer is `Tej`.
+
+</details>
+
+<details>
+<summary>13. Judging by their actions, can you guess who may be the javascript developer in the team?</summary>
+
+Show only the commits that changed `js/theme.js`:
+
+```bash
+git log --name-only -- js/theme.js
+```
+
+The newest commit in the list is by `Max`.
+
+</details>

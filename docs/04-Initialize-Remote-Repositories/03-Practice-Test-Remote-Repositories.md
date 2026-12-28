@@ -1,109 +1,140 @@
- # Practice Test - Remote Repositories
-   - Take me to [Practice Test](https://kodekloud.com/topic/lab-remote-repositories/)
-   
- Solutions to practice test - Remote Repositories
- - Run cd /home/sarah/story-blog; git log
-   
-   <details>
-   
-   ```
-   $ cd /home/sarah/story-blog
-   $ git log --oneline
-   ```
-   
-   </details>
-   
- - Count the number of stories in the master branch
-   
-   <details>
- 
-   ```
-   $ ls
-   ```
-   
-   </details>
-   
- -  Login to UI with given credentials. Click on + sign to create new repository. Add Repository Name:story-blog and keep other options default. Then click on Create repository
- 
- - Run cd /home/sarah/story-blog; git remote add origin http://git.example.com/sarah/story-blog.git
-   
-   <details>
- 
-   ```
-   $ cd /home/sarah/story-blog
-   $ git remote add origin http://git.example.com/sarah/story-blog.git
-   $ git remote -v
-   ```
-   
-   </details>
-   
- - Syntax: git push <remote repo alias> <remote branch>
-   
-   <details>
-   
-   ```
-   $ git push origin master
-   ```
-   
-   </details>
-   
- - Simply run git push origin master to push and input login credentials
+# Lab - Remote repositories
 
-   <details>
- 
-   ```
-   $ git push origin master
-   ```
-   
-   </details>
-   
- - Looking at the remote repository on Gitea can you identify the total disk space consumed by this repository?
-   
-   <details>
- 
-   ```
-   20KiB
-   ```
-   
-   </details>
-   
- - In the top menu bar select Explore -> Users
-   
-   <details>
- 
-   ```
-   From GUI --> Explore --> Users ( Count the users)
-   ```
-   
-   </details>
-   
- - In the top menu bar select Explore -> Repositories and count the number of repositories for each user.
- 
-   <details>
- 
-   ```
-   From GUI --> Explore --> Repositories
-   ```
-   
-   </details>
- 
- - In the top menu bar select Explore -> Repositories -> tej/ecommerce and look at the number of commits.
+Access Hands-On Labs here [Hands-On-Labs](https://app.kodekloud.com/learn/course/git-for-beginners/module/299037d1-d4d5-4d22-8eb3-b8fc6af3f8d2/lesson/6be6dbca-63f7-48e2-96d5-7cd5e8af037c)
 
-   <details>
- 
-   ```
-   From GUI --> Explore --> Repositories --> tej/ecommerce
-   ```
-   
-   </details>
+<details>
+<summary>1. Explore the local repository at <code>/home/sarah/story-blog</code> and check the <code>log</code> to see the number of commits.</summary>
 
-- Go to story-bloggg repository in GUI and click on settings. Scroll all the way down and click on Delete This Repository option. Then follow the instructions.
+```bash
+cd /home/sarah/story-blog
+git log --oneline
+```
 
-  <details>
- 
-  ```
-  From GUI --> Repositories --> sarah/story-bloggg --> "Delete this repository"
-  ```
-   
-  </details>
-  
+The answer is `5`.
+
+</details>
+
+<details>
+<summary>2. How many stories has Sarah written so far? Count the stories in the <code>master</code> branch.</summary>
+
+```bash
+ls
+```
+
+The answer is `2`.
+
+</details>
+
+<details>
+<summary>3. Information only</summary>
+
+It's time to push Sarah's work to a remote repository to share it with the team.
+
+</details>
+
+<details>
+<summary>4. Information only</summary>
+
+The labs use Gitea, a lighter alternative to GitHub. Open it with the `Git Portal UI` link above the terminal.
+
+</details>
+
+<details>
+<summary>5. Create a remote git repository named <code>story-blog</code> in Gitea using the GUI.</summary>
+
+1. Click `Git Portal UI` and sign in as `sarah` with the credentials given in the question.
+1. Click the `+` sign at the top right, then `New Repository`.
+1. Set `Repository Name` to `story-blog`.
+1. Change `Default Branch` from `main` to `master`.
+1. Keep the other options default and click `Create Repository`.
+
+</details>
+
+<details>
+<summary>6. Configure the remote repository for the local repository at <code>/home/sarah/story-blog</code>.</summary>
+
+```bash
+cd /home/sarah/story-blog
+git remote add origin http://gitea:3000/sarah/story-blog.git
+```
+
+Check it with:
+
+```bash
+git remote -v
+```
+
+</details>
+
+<details>
+<summary>7. Which command can be used to push data to our remote repo?</summary>
+
+The syntax is `git push <remote repo alias> <remote branch>`.
+
+The answer is `git push origin master`.
+
+</details>
+
+<details>
+<summary>8. Push our current stories to the remote git repository.</summary>
+
+```bash
+git push origin master
+```
+
+Enter the credentials given in the question when `git push` asks for them. The password is not shown as you type.
+
+</details>
+
+<details>
+<summary>9. Information only</summary>
+
+Refresh the Gitea page and open `sarah/story-blog` to see the stories you pushed.
+
+</details>
+
+<details>
+<summary>10. What is the total disk space consumed by this repository?</summary>
+
+Open `sarah/story-blog` in Gitea. The size is shown on the right, below the description.
+
+The answer is `26 KiB`.
+
+</details>
+
+<details>
+<summary>11. How many users can you see in the <code>Gitea</code> tool?</summary>
+
+Go to `Explore` > `Users` and count the users.
+
+The answer is `6`.
+
+</details>
+
+<details>
+<summary>12. Who owns the most number of repositories?</summary>
+
+Go to `Explore` > `Repositories` and count the repositories for each user.
+
+The answer is `Tej`, who owns three: `ecommerce`, `project-ideas` and `web-application`.
+
+</details>
+
+<details>
+<summary>13. How many commits have been made in Tej's <code>ecommerce</code> repository?</summary>
+
+Go to `Explore` > `Repositories` > `tej/ecommerce`. The number of commits is shown above the file list.
+
+The answer is `19`.
+
+</details>
+
+<details>
+<summary>14. Delete the misspelt <code>story-bloggg</code> repository.</summary>
+
+1. Open `sarah/story-bloggg` and click `Settings`.
+1. Scroll down to `Danger Zone` and click `Delete This Repository`.
+1. Enter `story-bloggg` as the repository name to confirm.
+1. Click `Delete Repository`.
+
+</details>
