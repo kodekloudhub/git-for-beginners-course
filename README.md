@@ -52,4 +52,3 @@ These are notes from the [Git for Beginners Course](https://kodekloud.com/course
   - [05-Reflog](docs/06-Resetting-and-Reverting/05-Reflog.md)
   - [06-Understanding-GIT](docs/06-Resetting-and-Reverting/06-Understanding-GIT.md)
   - [07-Conclusion](docs/06-Resetting-and-Reverting/07-Conclusion.md)
-  
