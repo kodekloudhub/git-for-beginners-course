@@ -1,91 +1,94 @@
-# Practice Test - Resetting and Reverting
-  - Take me to [Practice Test](https://kodekloud.com/topic/lab-resetting-and-reverting/)
+# Lab - Resetting and Reverting
 
-Solutions to practice test - Resetting and Reverting
-- Run the `cd` command to move into the story-blog directory.
-  <details>
-  	<summary>Solution</summary>
-  
-  ```
-  $ cd story-blog
-  ```
-  </details>
+Access Hands-On Labs here [Hands-On-Labs](https://app.kodekloud.com/learn/course/git-for-beginners/module/6d339cba-e512-4329-a340-dccbb0454385/lesson/97872df7-b164-4b05-8a51-3c35fcc217f4)
 
-- Run the `git log` command with it's appropriate option to check the history of commits with changed files lists. 
-  <details>
-  	<summary>Solution</summary>
-  
-  ```
-  $ git log --name-only
-  # count the number of files changed in the last commit.
-  ```
-  </details>
+<details>
+<summary>1. Information only</summary>
 
-- Run the `git revert` command to undo all the changes made in the previous commit. It will open the file in the editor, we don't need to change anything. Save the file with default commit message.
-  <details>
-  	<summary>Solution</summary>
+Run every command in this lab inside the story repository:
 
-  ```
-  $ git log 
-  $ git revert <last-commit-id>
-  ```
-  </details>
+```bash
+cd /home/sarah/story-blog
+```
 
-- Run the `git reset` command with it's appropriate option which can be used to retain changes that were made on target commit after the reset operation.
-  <details>
-  	<summary>Solution</summary>
+</details>
 
-  ```
-  $ git help reset
-  $ git reset --soft
-  ```
-  </details>
+<details>
+<summary>2. Check the previous commit and identify the number of stories Sarah modified.</summary>
 
-- Run the `git reset` command with it's appropriate option which can be used to drop changes that were made on target commit after the reset operation.
-  <details>
-  	<summary>Solution</summary>
+```bash
+git log -n 1 --name-only
+```
 
-  ```
-  $ git help reset
-  $ git reset --hard
-  ```
-  </details>
+The answer is `5`.
 
-- Run the `git reset` command to revert the last commit but retain the unfinished changes. The last commit must not be part of the GIT history.
-  <details>
-  	<summary>Solution</summary>
+</details>
 
-  ```
-  $ git help reset
-  $ git reset --soft HEAD~1
-  ```
-  </details>
+<details>
+<summary>3. Undo all the changes made in the previous commit. The changes must be retained in the commit history.</summary>
 
-- Run the `git commit` command to commit the latest changes done in the file.
-  <details>
-  	<summary>Solution</summary>
+`git revert` makes a new commit that undoes an earlier one, so the history is kept.
 
-  ```
-  $ git commit -am 'Finish hair-and-tortoise story'
-  ```
-  </details>
+```bash
+git revert HEAD
+```
 
-- Run the `git log` command to check the logs and count the number of commits made since she previously finished her story.
-  <details>
-  	<summary>Solution</summary>
+Git opens the `vi` editor with a default commit message. Type `:wq` and press `Enter` to accept it.
 
-  ```
-  $ git log
-  $ git log --name-only        # With file name
-  ```
-  </details>
+</details>
 
-- Run the `git reset` command with it's appropriate option to remove all commits and changes she made since the commit "Finish hair-and-tortoise story".
-  <details>
-  	<summary>Solution</summary>
-  
-  ```
-  $ git log
-  $ git reset --hard HEAD~3
-  ```
-  </details>
+<details>
+<summary>4. Which flag of the <code>git reset</code> command can be used to retain changes that were made on target commit after the reset operation?</summary>
+
+`--soft`
+
+</details>
+
+<details>
+<summary>5. Which flag of the <code>git reset</code> command can be used to drop changes that were made on target commit after the reset operation?</summary>
+
+`--hard`
+
+</details>
+
+<details>
+<summary>6. Undo the last commit so that it is no longer part of the GIT history, while keeping the unfinished changes.</summary>
+
+```bash
+git reset --soft HEAD~1
+```
+
+Run `git status` to check that `hare-and-tortoise.txt` is still staged.
+
+</details>
+
+<details>
+<summary>7. Sarah has now completed her story. Commit the current version of the story.</summary>
+
+```bash
+git commit -am "Finish hare-and-tortoise story"
+```
+
+</details>
+
+<details>
+<summary>8. Check the logs and count the number of commits Sarah has made since she previously finished her story.</summary>
+
+```bash
+git log --oneline
+```
+
+Count the commits above `Finish hare-and-tortoise story`. The answer is `3`.
+
+</details>
+
+<details>
+<summary>9. Remove all commits and changes made since the commit <code>Finish hare-and-tortoise story</code>.</summary>
+
+There are 3 commits to remove:
+
+```bash
+git reset --hard HEAD~3
+```
+
+</details>
