@@ -69,7 +69,7 @@ Enter the credentials given in the question when `git push` asks for them. The p
 1. Click `Git Portal UI` above the terminal and sign in as `max` with the credentials given in the question.
 1. Open the `sarah/story-blog` repository and click `Pull Requests`.
 1. Click `New Pull Request`.
-1. Set `merge into` to `master` and `pull from` to `story/fox-and-grapes`.
+1. Set `merge into` to `sarah:master` and `pull from` to `sarah:story/fox-and-grapes`.
 1. Click `New Pull Request`.
 1. Set the title to `Added fox-and-grapes story`.
 1. Click `Create Pull Request`.
